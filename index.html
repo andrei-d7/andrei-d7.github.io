@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Windows 98 Desktop</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Courier+Prime&display=swap');
+
+        body {
+            background: #008080;
+            font-family: 'Press Start 2P', cursive;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        /* Flicker effect for terminal */
+
+        .terminal-prompt {
+            font-family: 'Courier Prime', monospace;
+            font-size: 2em;
+            white-space: nowrap;
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        .flicker {
+            animation: flickerAnimation 0.6s steps(1) infinite;
+        }
+
+        @keyframes flickerAnimation {
+            0% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        .crt-effect {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background:
+                repeating-linear-gradient(rgba(0, 255, 0, 0.05),
+                    rgba(0, 255, 0, 0.05) 1px,
+                    transparent 1px,
+                    transparent 2px);
+            animation: flicker 0.1s infinite;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* Windows 98 Taskbar */
+
+        .taskbar {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: silver;
+            padding: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'Press Start 2P', cursive;
+            box-shadow: 0px -2px 5px rgba(0, 0, 0, 0.3);
+            z-index: 9999;
+            /* Taskbar on top */
+            left: 0;
+            border-top: 2px solid #ffffff;
+            border-left: 2px solid #ffffff;
+            border-right: 2px solid #ffffff;
+            gap: 10px;
+        }
+
+        /* Start Button */
+
+        .start-button {
+            background: silver;
+            color: rgb(0, 0, 0);
+            padding: 5px 20px 5px 40px;
+            margin-right: 10px;
+            border: 1px solid #000;
+            font-family: 'Press Start 2P', cursive;
+            cursor: pointer;
+            width: 120px;
+            border-radius: 3px;
+            box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.4);
+            margin-left: 10px;
+            border-left: 2px solid #ffffff;
+            border-top: 2px solid #ffffff;
+            border-bottom: 2px solid #666;
+            border-right: 2px solid #666;
+            position: relative;
+        }
+
+        .start-button img {
+            position: absolute;
+            left: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 30px;
+            height: 30px;
+        }
+
+        .start-button.open {
+            background: #003300;
+        }
+
+        .start-menu {
+            position: absolute;
+            bottom: 40px;
+            left: 10px;
+            background: silver;
+            color: black;
+            width: 200px;
+            padding: 10px;
+            display: none;
+            box-shadow: 0 4px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        .start-menu ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .start-menu ul li {
+            padding: 5px;
+            cursor: pointer;
+        }
+
+        .start-menu ul li:hover {
+            background: navy;
+            color: white;
+        }
+
+        /* Window styles */
+
+        .window {
+            width: 600px;
+            background: silver;
+            border: 2px solid black;
+            position: absolute;
+            cursor: move;
+            font-family: 'VT323', monospace;
+            z-index: 100;
+            display: none;
+        }
+
+        .anti-window {
+            width: 450px;
+            background: silver;
+            border: 2px solid black;
+            position: absolute;
+            cursor: move;
+            font-family: 'VT323', monospace;
+            z-index: 100;
+            display: none;
+        }
+
+        .bin-window {
+            width: 250px;
+            background: silver;
+            border: 2px solid black;
+            position: absolute;
+            cursor: move;
+            font-family: 'VT323', monospace;
+            z-index: 100;
+            display: none;
+        }
+
+        .exe-window {
+            width: 350px;
+            background: silver;
+            border: 2px solid black;
+            position: absolute;
+            cursor: move;
+            font-family: 'VT323', monospace;
+            z-index: 100;
+            display: none;
+        }
+
+        .title-bar {
+            background: navy;
+            color: white;
+            padding: 3px 5px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            cursor: move;
+            border-bottom: 2px solid #666;
+            border-right: 2px solid #666;
+            margin: 0;
+        }
+
+        .title-bar .a-window {
+            background: navy;
+            color: white;
+            padding: 3px 5px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            cursor: move;
+            border-left: 2px solid #ffffff;
+            border-top: 2px solid #ffffff;
+            border-bottom: 2px solid #666;
+            border-right: 2px solid #666;
+            margin: 0;
+        }
+
+        .title-buttons {
+            display: flex;
+            gap: 5px;
+        }
+
+        .title-buttons span {
+            cursor: pointer;
+        }
+
+        .window-content {
+            padding: 5px;
+            text-align: left;
+        }
+
+        .window-content p {
+            font-size: 1.2em;
+        }
+
+        .window-content .important {
+            font-weight: bold;
+            font-size: 1.5em;
+            color: cyan;
+        }
+
+        .window-content img {
+            width: 100%;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        /* Clock in taskbar */
+
+        .clock {
+            color: rgb(0, 0, 0);
+            font-family: 'Courier Prime', monospace;
+            font-size: 14px;
+            margin-right: 20px;
+        }
+
+        .copyright {
+            font-size: 12px;
+            font-family: 'Courier Prime', monospace;
+            font-weight: bold;
+            color: rgb(0, 0, 0);
+            margin-left: auto;
+            margin-right: 10px;
+        }
+
+        /* Desktop App Icons */
+
+        .desktop-apps {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 50;
+        }
+
+        .desktop-app {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 80px;
+            padding: 5px;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(0, 0, 0, 0.3);
+            border-radius: 3px;
+            text-align: center;
+        }
+
+        .desktop-app:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .desktop-app img {
+            width: 32px;
+            height: 32px;
+        }
+
+        .desktop-app span {
+            font-size: 12px;
+            color: white;
+            margin-top: 5px;
+        }
+
+        .a-window {
+            width: 350px;
+            background: black;
+            color: rgb(255, 255, 255);
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            border: 2px solid silver;
+            box-shadow: 0 4px 8px silver(0, 0, 0, 0.3);
+            font-family: 'Courier Prime', monospace;
+            font-size: 1.2em;
+            z-index: 1000;
+        }
+
+        .a-window .title-bar {
+            background: navy;
+            color: white;
+            padding: 5px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            cursor: move;
+            border-bottom: 2px solid #000;
+            padding: silver 2px;
+        }
+
+        .a-window .window-content {
+            background: black;
+            padding: silver 2px;
+            color: rgb(255, 255, 255);
+            text-align: left;
+        }
+
+        .a-window .flicker {
+            animation: flickerAnimation 0.6s steps(1) infinite;
+        }
+
+        /* Folder Window */
+        .folder-window {
+            width: 360px;
+            background: silver;
+            border: 2px solid black;
+            position: absolute;
+            cursor: move;
+            font-family: 'VT323', monospace;
+            z-index: 100;
+            display: none;
+        }
+
+        .folder-window .title-bar {
+            background: navy;
+            color: white;
+            padding: 5px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            cursor: move;
+        }
+
+        .folder-window .window-content {
+            padding: 10px;
+            text-align: left;
+        }
+
+        .folder-window .app-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .folder-window .app-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 5px;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(0, 0, 0, 0.3);
+            border-radius: 3px;
+            text-align: center;
+        }
+
+        .folder-window .app-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .folder-window .app-item img {
+            width: 32px;
+            height: 32px;
+        }
+
+        .folder-window .app-item span {
+            font-size: 12px;
+            color: white;
+            margin-top: 5px;
+        }
+
+        /* Adware Window */
+        .adware-window {
+            width: 500px;
+            background: #ffcc00;
+            border: 2px solid black;
+            position: absolute;
+            cursor: move;
+            font-family: 'VT323', monospace;
+            z-index: 100;
+            display: none;
+        }
+
+        .adware-window .title-bar {
+            background: #cc0000;
+            color: white;
+            padding: 5px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            cursor: move;
+        }
+
+        .adware-window .window-content {
+            padding: 10px;
+            color: white;
+            text-align: center;
+        }
+
+        .adware-window .window-content img {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        /* Popup Window */
+        .popup-window {
+            width: 200px;
+            background: #eef8f0;
+            border: 2px solid black;
+            position: absolute;
+            cursor: move;
+            font-family: 'VT323', monospace;
+            z-index: 100;
+            display: none;
+            color: #000;
+        }
+
+        .popup-window .title-bar {
+            background: #2b7a43;
+            color: white;
+            padding: 5px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            cursor: move;
+        }
+
+        .popup-window .window-content {
+            padding: 10px;
+            text-align: center;
+        }
+
+        .window,
+        .folder-window,
+        .a-window,
+        .adware-window,
+        .popup-window,
+        .anti-window {
+            border-left: 3px solid #ffffff;
+            border-top: 3px solid #ffffff;
+            border-bottom: 3px solid #666;
+            border-right: 3px solid #666;
+        }
+
+        .title-buttons {
+            display: flex;
+            gap: 5px;
+        }
+
+        .window-button {
+            background: silver;
+            color: black;
+            border: 1px solid;
+            border-color: #ffffff #666 #666 #ffffff;
+            font-family: 'Courier Prime', monospace;
+            font-weight: bold;
+            font-size: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 15px;
+            height: 15px;
+            box-shadow: inset 1px 1px 0px #000;
+        }
+
+        .window-button:hover {
+            background: #c0c0c0;
+        }
+
+        .window-button:active {
+            border-color: #666 #ffffff #ffffff #666;
+            box-shadow: inset 1px 1px 0px #fff;
+        }
+
+        .window-button.close {
+            background: #c0c0c0;
+            color: #000;
+        }
+
+        .window-button.close:hover {
+            background: #cc0000;
+            color: #fff;
+        }
+
+        /* Virus Window */
+        .virus-window {
+            width: 350px;
+            background: white;
+            color: white;
+            position: absolute;
+            border: 2px solid silver;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            font-family: 'Courier Prime', monospace;
+            font-size: 1.2em;
+            z-index: 1000;
+            display: none;
+        }
+
+        .virus-window .title-bar {
+            background: navy;
+            color: white;
+            padding: 5px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            cursor: move;
+            border-bottom: 2px solid #000;
+        }
+
+        .virus-window .window-content {
+            padding: 10px;
+            text-align: center;
+        }
+
+        .window-button {
+            background: silver;
+            color: black;
+            border: 1px solid;
+            border-color: #ffffff #666 #666 #ffffff;
+            font-family: 'Courier Prime', monospace;
+            font-weight: bold;
+            font-size: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 15px;
+            height: 15px;
+            box-shadow: inset 1px 1px 0px #000;
+        }
+
+        .window-button:hover {
+            background: #c0c0c0;
+        }
+
+        .window-button:active {
+            border-color: #666 #ffffff #ffffff #666;
+            box-shadow: inset 1px 1px 0px #fff;
+        }
+
+        .window-button.close {
+            background: #c0c0c0;
+            color: #000;
+        }
+
+        .window-button.close:hover {
+            background: #cc0000;
+            color: #fff;
+        }
+
+        /* Desktop App Icons */
+        .desktop-app {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 80px;
+            padding: 5px;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(0, 0, 0, 0.3);
+            border-radius: 3px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .desktop-app:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .desktop-app img {
+            width: 32px;
+            height: 32px;
+        }
+
+        .desktop-app span {
+            font-size: 12px;
+            color: white;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="crt-effect"></div>
+    <!-- Desktop Apps -->
+    <div class="desktop-apps">
+        <div class="desktop-app" id="folderApp">
+            <img src="images/pc.png" alt="Folder">
+            <span>Computer</span>
+        </div>
+        <div class="desktop-app" id="app1">
+            <img src="images/bin.png" alt="App 1">
+            <span>Bin</span>
+        </div>
+        <div class="desktop-app" id="app2">
+            <img src="images/internete.png" alt="App 2">
+            <span>Internet Explorer</span>
+        </div>
+        <div class="desktop-app" id="app3">
+            <img src="images/antivirus.png" alt="App 3">
+            <span>Antivirus</span>
+        </div>
+        <div class="desktop-app" id="app4">
+            <img src="images/file.png" alt="App 4">
+            <span>Info</span>
+        </div>
+    </div>
+    <!-- Taskbar with apps -->
+    <div class="taskbar">
+        <button class="start-button" id="startButton">
+            <img src="images/win.png" alt="Power Icon"> Start
+        </button>
+        <div class="taskbar-app">
+        </div>
+        <div class="copyright">© Andrei :^)</div>
+        <div class="clock" id="clock"></div>
+    </div>
+    <!-- Start Menu -->
+    <div class="start-menu" id="startMenu">
+        <ul>
+            <li>My Computer</li>
+            <li>Explorer</li>
+            <li>Settings</li>
+            <li>Shut Down</li>
+        </ul>
+    </div>
+    <div class="a-window">
+        <div class="title-bar">
+            <span>Command Prompt</span>
+            <div class="title-buttons">
+                <span class="window-button minimize">_</span>
+                <span class="window-button restore">▭</span>
+                <span class="window-button close">X</span>
+            </div>
+        </div>
+        <div class="window-content">
+            <p><span id="userText">C:\Users\Andrei></span><span id="flickerText" class="flicker">_</span></p>
+        </div>
+    </div>
+    <!-- Application Windows -->
+    <div class="bin-window" id="APP1">
+        <div class="title-bar">
+            <span>Recycle Bin
+            </span>
+            <div class="title-buttons">
+                <span class="window-button minimize">-</span>
+                <span class="window-button restore">□</span>
+                <span id="closeAPP1"><span class="window-button close">X</span> </span>
+            </div>
+        </div>
+        <div class="window-content">
+            <a>
+                <img src="images/recylce.PNG" alt="Image">
+            </a>
+        </div>
+    </div>
+    <div class="window" id="APP2">
+        <div class="title-bar">
+            <span>Internet Explorer</span>
+            <div class="title-buttons">
+                <span class="window-button minimize">-</span>
+                <span class="window-button restore">□</span>
+                <span id="closeAPP2"><span class="window-button close">X</span> </span>
+            </div>
+        </div>
+        <div class="window-content">
+            <a href="https://en.wikipedia.org/wiki/Windows_98" target="_blank">
+                <img src="images/google.png" alt="Image">
+            </a>
+        </div>
+    </div>
+    <div class="anti-window" id="APP3">
+        <div class="title-bar">
+            <span>Antivirus Free 1998</span>
+            <div class="title-buttons">
+                <span class="window-button minimize">-</span>
+                <span class="window-button restore">□</span>
+                <span id="closeAPP3"><span class="window-button close">X</span> </span>
+            </div>
+        </div>
+        <div class="window-content">
+            <a>
+                <img src="images/anti.PNG" alt="Image">
+            </a>
+        </div>
+    </div>
+    <div class="window" id="APP4">
+        <div class="title-bar">
+            <span>Informations</span>
+            <div class="title-buttons">
+                <span class="window-button minimize">-</span>
+                <span class="window-button restore">□</span>
+                <span id="closeAPP4"><span class="window-button close">X</span> </span>
+            </div>
+        </div>
+        <div class="window-content">
+            <p>
+                [<span style="color:blue;">E</span>
+                <span style="color: white;">N</span>
+                <span style="color:red;">G</span>] Hello, I am Andrei.
+            </p>
+            <p>I chose this theme because it seemed like a good way to learn how to combine the history of design with modern technologies. The Windows 98 interface has a simple and clear style, and recreating it helped me improve my skills in HTML, CSS,
+                and JavaScript, as well as better understand how the UX/UI principles we use today were formed.
+            </p>
+            <p> ============================================================================</p>
+            <p>
+                [<span style="color:red;">R</span>
+                <span style="color:yellow;">O</span>
+                <span style="color:blue;">M</span>] Salut, sunt Andrei.
+            </p>
+            <p> Am ales aceasta tema pentru că mi s-a părut un mod bun de a învăța cum să combin istoria designului cu tehnologiile moderne. Interfața Windows 98 are un stil simplu și clar, iar recrearea ei m-a ajutat să îmi dezvolt abilitățile în HTML, CSS
+                și JavaScript, dar și să înțeleg mai bine cum s-au format principiile de UX/UI pe care le folosim și azi.
+            </p>
+            <a href="NOTHING PLACEHOLDER" target="_blank">
+            </a>
+        </div>
+    </div>
+    <!-- Folder Window -->
+    <div class="folder-window" id="folderWindow">
+        <div class="title-bar">
+            <span>Applications</span>
+            <div class="title-buttons">
+                <span class="window-button minimize">-</span>
+                <span class="window-button restore">□</span>
+                <span id="closeFolder"><span class="window-button close">X</span> </span>
+            </div>
+        </div>
+        <div class="window-content">
+            <p>
+                [<span style="color:blue;">E</span>
+                <span style="color: white;">N</span>
+                <span style="color:red;">G</span>] These are some executable files that I coded in C++.
+            </p>
+            <p>=============================================</p>
+            <p>
+                [<span style="color:red;">R</span>
+                <span style="color:yellow;">O</span>
+                <span style="color:blue;">M</span>] Acestea sunt câteva fișiere executabile pe care le-am programat în C++.
+            </p>
+            <div class="app-list">
+                <div class="app-item" id="folder1">
+                    <a href="Exe/Passmeter.exe" download>
+                        <img src="images/password.png" alt="FOLDER1">
+                        <span>PassMeter.exe</span>
+                    </a>
+                </div>
+                <div class="app-item" id="folder2">
+                    <a href="Exe/Blackjack.exe" download>
+                        <img src="images/cards.png" alt="FOLDER2">
+                        <span>BlackJack.exe</span>
+                    </a>
+                </div>
+                <div class="app-item" id="folder3">
+                    <a href="Exe/Quickconvert.exe" download>
+                        <img src="images/gear.png" alt="FOLDER3">
+                        <span>QuickConvert.exe</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- New Application Windows -->
+    <div class="exe-window" id="FOLDER1">
+        <div class="title-bar">
+            <span>File 1</span>
+            <div class="title-buttons">
+                <span class="window-button minimize">-</span>
+                <span class="window-button restore">□</span>
+                <span id="closeFOLDER1"><span class="window-button close">X</span> </span>
+            </div>
+        </div>
+        <div class="window-content">
+            <p> EXE PREVIEW: </p>
+            <img src="Exe/P.PNG" alt="Passmeter">
+        </div>
+    </div>
+    <div class="exe-window" id="FOLDER2">
+        <div class="title-bar">
+            <span>File 2</span>
+            <div class="title-buttons">
+                <span class="window-button minimize">-</span>
+                <span class="window-button restore">□</span>
+                <span id="closeFOLDER2"><span class="window-button close">X</span> </span>
+            </div>
+        </div>
+        <div class="window-content">
+            <p> EXE PREVIEW: </p>
+            <img src="Exe/B.PNG" alt="Blackjack">
+        </div>
+    </div>
+    <div class="exe-window" id="FOLDER3">
+        <div class="title-bar">
+            <span>File 3</span>
+            <div class="title-buttons">
+                <span class="window-button minimize">-</span>
+                <span class="window-button restore">□</span>
+                <span id="closeFOLDER3"><span class="window-button close">X</span> </span>
+            </div>
+        </div>
+        <div class="window-content">
+            <p> EXE PREVIEW: </p>
+            <img src="Exe/Q.PNG" alt="Quickconvert">
+        </div>
+    </div>
+    <!--  FAKE Adware Window -->
+    <div class="adware-window" id="adwareWindow">
+        <div class="title-bar">
+            <span>Adware</span>
+            <div class="title-buttons">
+                <span class="window-button minimize">-</span>
+                <span class="window-button restore">□</span>
+                <span id="closeAdware"><span class="window-button close">X</span> </span>
+            </div>
+        </div>
+        <div class="window-content">
+            <img src="images/adware.png" alt="Adware Image">
+        </div>
+    </div>
+    <!-- FAKE Popup Window -->
+    <div class="popup-window" id="popupWindow">
+        <div class="title-bar">
+            <span>CLICK HERE!</span>
+            <div class="title-buttons">
+                <span class="window-button minimize">-</span>
+                <span class="window-button restore">□</span>
+                <span id="closePopup"><span class="window-button close">X</span> </span>
+            </div>
+        </div>
+        <div class="window-content">
+            <p> DOWNLOAD FREE RAM NOW! </p>
+        </div>
+        <!-- FAKE Virus -->
+        <div class="virus-window" id="virusWindow">
+            <div class="title-bar">
+                <span>smiling face virus</span>
+                <div class="title-buttons">
+                    <span class="window-button minimize">-</span>
+                    <span class="window-button restore">□</span>
+                    <span class="window-button close">X</span>
+                </div>
+            </div>
+            <div class="window-content">
+                <img src="images/iconincvirus.png" alt="Virus Image" style="width: 100%;">
+            </div>
+        </div>
+        <script>
+            // Window dragging functionality
+            let dragging = false;
+            let offsetX, offsetY;
+
+            const windows = document.querySelectorAll('.window, .folder-window, .a-window, .adware-window, .popup-window, .anti-window, .bin-window, .exe-window');
+            windows.forEach(window => {
+                const titleBar = window.querySelector('.title-bar');
+                titleBar.addEventListener('mousedown', (e) => {
+                    dragging = true;
+                    offsetX = e.clientX - window.getBoundingClientRect().left;
+                    offsetY = e.clientY - window.getBoundingClientRect().top;
+                    document.addEventListener('mousemove', onMouseMove);
+                    document.addEventListener('mouseup', onMouseUp);
+                });
+
+                function onMouseMove(e) {
+                    if (dragging) {
+                        window.style.left = `${e.clientX - offsetX}px`;
+                        window.style.top = `${e.clientY - offsetY}px`;
+                    }
+                }
+
+                function onMouseUp() {
+                    dragging = false;
+                    document.removeEventListener('mousemove', onMouseMove);
+                    document.removeEventListener('mouseup', onMouseUp);
+                }
+            });
+
+            const startButton = document.getElementById('startButton');
+            const startMenu = document.getElementById('startMenu');
+            startButton.addEventListener('click', () => {
+                startMenu.style.display = startMenu.style.display === 'block' ? 'none' : 'block';
+            });
+
+            // Update clock every second
+            setInterval(() => {
+                const clock = document.getElementById('clock');
+                const now = new Date();
+                clock.textContent = now.toLocaleTimeString();
+            }, 1000);
+
+            // Desktop App Click Handlers
+            document.getElementById('app1').addEventListener('click', () => {
+                document.getElementById('APP1').style.display = 'block';
+            });
+
+            document.getElementById('app2').addEventListener('click', () => {
+                document.getElementById('APP2').style.display = 'block';
+            });
+
+            document.getElementById('app3').addEventListener('click', () => {
+                document.getElementById('APP3').style.display = 'block';
+            });
+
+            document.getElementById('app4').addEventListener('click', () => {
+                document.getElementById('APP4').style.display = 'block';
+            });
+
+            document.getElementById('folderApp').addEventListener('click', () => {
+                document.getElementById('folderWindow').style.display = 'block';
+            });
+
+            // Close window buttons
+            document.getElementById('closeAPP1').addEventListener('click', () => {
+                document.getElementById('APP1').style.display = 'none';
+            });
+
+            document.getElementById('closeAPP2').addEventListener('click', () => {
+                document.getElementById('APP2').style.display = 'none';
+            });
+
+            document.getElementById('closeAPP3').addEventListener('click', () => {
+                document.getElementById('APP3').style.display = 'none';
+            });
+
+            document.getElementById('closeAPP4').addEventListener('click', () => {
+                document.getElementById('APP4').style.display = 'none';
+            });
+
+
+            document.getElementById('closeFolder').addEventListener('click', () => {
+                document.getElementById('folderWindow').style.display = 'none';
+            });
+
+            // Folder App Click Handlers
+            document.getElementById('folder1').addEventListener('click', () => {
+                document.getElementById('FOLDER1').style.display = 'block';
+            });
+
+            document.getElementById('folder2').addEventListener('click', () => {
+                document.getElementById('FOLDER2').style.display = 'block';
+            });
+
+            document.getElementById('folder3').addEventListener('click', () => {
+                document.getElementById('FOLDER3').style.display = 'block';
+            });
+
+            // Close new app windows
+            document.getElementById('closeFOLDER1').addEventListener('click', () => {
+                document.getElementById('FOLDER1').style.display = 'none';
+            });
+
+            document.getElementById('closeFOLDER2').addEventListener('click', () => {
+                document.getElementById('FOLDER2').style.display = 'none';
+            });
+
+            document.getElementById('closeFOLDER3').addEventListener('click', () => {
+                document.getElementById('FOLDER3').style.display = 'none';
+            });
+
+            // Close adware window
+            document.getElementById('closeAdware').addEventListener('click', () => {
+                document.getElementById('adwareWindow').style.display = 'none';
+            });
+
+            // Close popup window
+            document.getElementById('closePopup').addEventListener('click', () => {
+                document.getElementById('popupWindow').style.display = 'none';
+            });
+
+            // Glitch effect
+            const glitchEffect = document.querySelector('.glitch-effect');
+            setInterval(() => {
+                if (Math.random() > 0.9) {
+                    glitchEffect.style.opacity = 1;
+                    setTimeout(() => {
+                        glitchEffect.style.opacity = 0;
+                    }, 100);
+                }
+            }, 3000);
+
+            // Random popups
+            function showRandomPopup() {
+                if (Math.random() > 0.8) {
+                    const popup = document.getElementById('popupWindow');
+                    popup.style.display = 'block';
+                    popup.style.left = `${Math.random() * (window.innerWidth - 200)}px`;
+                    popup.style.top = `${Math.random() * (window.innerHeight - 100)}px`;
+                }
+            }
+
+            setInterval(showRandomPopup, 15000);
+
+            // Random adware
+            function showAdware() {
+                if (Math.random() > 0.8) {
+                    const adware = document.getElementById('adwareWindow');
+                    adware.style.display = 'block';
+                    adware.style.left = `${Math.random() * (window.innerWidth - 250)}px`;
+                    adware.style.top = `${Math.random() * (window.innerHeight - 150)}px`;
+                }
+            }
+
+            setInterval(showAdware, 20000);
+        </script>
+        <script>
+            function closeAllVirusWindows() {
+                const virusWindows = document.querySelectorAll('.virus-window');
+                virusWindows.forEach(window => {
+                    window.remove();
+                });
+            }
+
+            function createVirusWindow() {
+                const virusWindow = document.getElementById('virusWindow').cloneNode(true);
+                virusWindow.style.display = 'block';
+                virusWindow.style.left = `${Math.random() * 1600}px`;
+                virusWindow.style.top = `${Math.random() * 900}px`;
+
+                document.body.appendChild(virusWindow);
+
+                addVirusWindowListeners(virusWindow);
+
+                moveWindowInBounds(virusWindow);
+            }
+
+            function addVirusWindowListeners(window) {
+                const titleBar = window.querySelector('.title-bar');
+                const closeButton = window.querySelector('.window-button.close');
+
+                let dragging = false;
+                let offsetX, offsetY;
+
+                titleBar.addEventListener('mousedown', (e) => {
+                    dragging = true;
+                    offsetX = e.clientX - window.getBoundingClientRect().left;
+                    offsetY = e.clientY - window.getBoundingClientRect().top;
+                    document.addEventListener('mousemove', onMouseMove);
+                    document.addEventListener('mouseup', onMouseUp);
+                });
+
+                function onMouseMove(e) {
+                    if (dragging) {
+                        window.style.left = `${e.clientX - offsetX}px`;
+                        window.style.top = `${e.clientY - offsetY}px`;
+                    }
+                }
+
+                function onMouseUp() {
+                    dragging = false;
+                    document.removeEventListener('mousemove', onMouseMove);
+                    document.removeEventListener('mouseup', onMouseUp);
+                }
+
+                closeButton.addEventListener('click', () => {
+                    const virusSound = new Audio('sounds/error.mp3');
+                    virusSound.play().catch(error => {
+                        console.error("Error.");
+                    });
+
+                    createVirusWindow();
+                    createVirusWindow();
+                    window.remove();
+                });
+            }
+
+            function moveWindowInBounds(window) {
+                let dx = (Math.random() - 0.5) * 2;
+                let dy = (Math.random() - 0.5) * 2;
+
+                function move() {
+                    let x = parseFloat(window.style.left) || 0;
+                    let y = parseFloat(window.style.top) || 0;
+
+                    x += dx;
+                    y += dy;
+
+                    if (x < 0) {
+                        x = 0;
+                        dx = -dx;
+                    } else if (x + window.offsetWidth > 1600) {
+                        x = 1600 - window.offsetWidth;
+                        dx = -dx;
+                    }
+
+                    if (y < 0) {
+                        y = 0;
+                        dy = -dy;
+                    } else if (y + window.offsetHeight > 900) {
+                        y = 900 - window.offsetHeight;
+                        dy = -dy;
+                    }
+
+                    window.style.left = `${x}px`;
+                    window.style.top = `${y}px`;
+
+                    requestAnimationFrame(move);
+                }
+                move();
+            }
+
+            function showVirusWindow() {
+                if (Math.random() > 0.8) {
+                    createVirusWindow();
+                }
+            }
+
+            setInterval(showVirusWindow, 10000);
+
+            // Antivirus
+            document.getElementById('app3').addEventListener('click', () => {
+                document.getElementById('APP3').style.display = 'block';
+                closeAllVirusWindows();
+            });
+
+            // Login Sound
+            const win98Sounds = {
+                start: 'sounds/start.mp3',
+            };
+
+            function playWin98Sound(soundKey) {
+                const sound = new Audio(soundKey);
+                sound.play().then(() => {
+                    console.log(`Sunetul "${soundKey}" a fost redat.`);
+                }).catch(error => {
+                    console.error(`Eroare la redarea sunetului "${soundKey}":`, error);
+                });
+            }
+            setTimeout(() => {
+                playWin98Sound(win98Sounds.start);
+            }, 1000);
+        </script>
+</body>
+
+</html>
